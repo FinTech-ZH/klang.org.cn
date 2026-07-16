@@ -5,7 +5,8 @@
     "overlay": "node scripts/apply-overlay.mjs",
     "icons": "node overlay/scripts/render-icons.mjs",
     "reset": "node scripts/reset-web.mjs",
-    "dev": "node scripts/apply-overlay.mjs && npm run dev --prefix apps/web",
+    "dev": "node scripts/apply-overlay.mjs && npm run dev --prefix apps/web -- -p 3008",
+    "start": "npm run start --prefix apps/web -- -p 3008",
     "build": "node scripts/apply-overlay.mjs && npm run build --prefix apps/web",
     "upgrade": "node scripts/upgrade-web.mjs",
     "upgrade:check": "node scripts/upgrade-web.mjs --check"
