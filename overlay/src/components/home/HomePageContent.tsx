@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, Cpu } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BookCard from "./BookCard";
 import BlogCard from "./BlogCard";
 import TopicsSection from "./TopicsSection";
@@ -8,7 +8,7 @@ import StudyOverview from "./StudyOverview";
 import PageContainer from "@/components/layout/PageContainer";
 import type { HomePageData } from "@/lib/esclient/server";
 import { bookGrid, blogGrid } from "@/lib/layout";
-import { home } from "@/theme";
+import { home, site } from "@/theme";
 
 interface HomePageContentProps {
   data: HomePageData;
@@ -16,11 +16,9 @@ interface HomePageContentProps {
 
 const { hero, sections } = home;
 
-const domainIcons = [BarChart3, Cpu] as const;
-
 function FilterSelect({ options }: { options: readonly string[] }) {
   return (
-    <select className="rounded-md border border-slate-200 bg-white py-2 pl-3 pr-8 text-sm text-slate-700 focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-200">
+    <select className="rounded-lg border border-brand-200 bg-card py-2 pl-3 pr-8 text-sm text-muted focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-400/30">
       {options.map((opt) => (
         <option key={opt}>{opt}</option>
       ))}
@@ -28,35 +26,55 @@ function FilterSelect({ options }: { options: readonly string[] }) {
   );
 }
 
+function SectionHead({
+  tag,
+  title,
+  description,
+  action,
+}: {
+  tag: string;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="max-w-xl">
+        <p className="section-tag">{tag}</p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground md:text-[1.75rem]">
+          {title}
+        </h2>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{description}</p>
+      </div>
+      {action}
+    </div>
+  );
+}
+
 export default function HomePageContent({ data }: HomePageContentProps) {
   const { books, blogs, usersProfile, browseLogs, backendError } = data;
 
   return (
-    <main className="flex w-full flex-col overflow-x-hidden bg-surface pt-16 font-sans text-slate-800 antialiased">
+    <main className="flex w-full flex-col overflow-x-hidden bg-surface pt-16 font-sans text-foreground antialiased">
       {backendError && (
         <div className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
           {backendError}
         </div>
       )}
 
-      <section id="home" className="gradient-hero hero-grid relative border-b border-slate-200 py-14 md:py-20">
-        <PageContainer>
-          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+      <section id="home" className="gradient-hero border-b border-brand-100">
+        <PageContainer className="py-16 md:py-24">
+          <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div>
-              <p className="mb-4 inline-block border-l-4 border-accent-500 pl-3 text-sm font-medium text-brand-700">
-                {hero.badge}
-              </p>
-
-              <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-slate-900 md:text-4xl">
-                {hero.title.before}
+              <p className="section-tag">{site.logo.text} · 研究实验室</p>
+              <h1 className="mt-4 max-w-xl text-balance text-3xl font-bold leading-[1.15] tracking-tight text-foreground md:text-5xl">
+                {hero.title.before}{" "}
                 <span className="text-accent-600">{hero.title.highlight}</span>
                 {hero.title.after}
               </h1>
-
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600">
+              <p className="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-muted">
                 {hero.description}
               </p>
-
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={hero.cta.primary.href} className="btn-primary">
                   {hero.cta.primary.label}
@@ -65,41 +83,24 @@ export default function HomePageContent({ data }: HomePageContentProps) {
                   {hero.cta.secondary.label}
                 </Link>
               </div>
-
-              <div className="mt-10 grid gap-3 sm:grid-cols-2">
-                {hero.domains.map((domain, i) => {
-                  const Icon = domainIcons[i];
-                  return (
-                    <div
-                      key={domain.label}
-                      className="rounded-md border border-slate-200 bg-white px-4 py-3"
-                    >
-                      <div className="flex items-center gap-2 text-sm font-semibold text-brand-700">
-                        <Icon className="h-4 w-4 text-accent-600" />
-                        {domain.label}
-                      </div>
-                      <p className="mt-1 text-xs text-slate-500">{domain.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
+              <p className="mt-6 text-sm text-muted">{hero.badge}</p>
             </div>
 
-            <StudyOverview />
+            <div className="border-t border-brand-200 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <StudyOverview />
+            </div>
           </div>
         </PageContainer>
       </section>
 
-      <section id="books" className="py-14">
+      <section id="books" className="py-14 md:py-16">
         <PageContainer>
-          <div className="mb-8 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="section-tag">Course Notes</p>
-              <h2 className="mt-2 text-2xl font-semibold text-slate-900">{sections.books.title}</h2>
-              <p className="mt-1 max-w-xl text-sm text-slate-600">{sections.books.description}</p>
-            </div>
-            <FilterSelect options={sections.books.filterOptions} />
-          </div>
+          <SectionHead
+            tag="Notes"
+            title={sections.books.title}
+            description={sections.books.description}
+            action={<FilterSelect options={sections.books.filterOptions} />}
+          />
           {books.length > 0 ? (
             <div className={bookGrid}>
               {books.map((book) => (
@@ -107,11 +108,11 @@ export default function HomePageContent({ data }: HomePageContentProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-slate-300 bg-white py-16 text-center">
-              <p className="text-sm text-slate-500">{sections.books.emptyText}</p>
+            <div className="rounded-xl border border-dashed border-brand-200 bg-card py-14 text-center">
+              <p className="text-sm text-muted">{sections.books.emptyText}</p>
             </div>
           )}
-          <div className="mt-8 text-center">
+          <div className="mt-8">
             <Link href={sections.books.moreHref} className="btn-secondary">
               {sections.books.moreLabel}
               <ArrowRight className="ml-2 inline h-4 w-4" />
@@ -122,16 +123,14 @@ export default function HomePageContent({ data }: HomePageContentProps) {
 
       <TopicsSection />
 
-      <section id="blogs" className="border-t border-slate-200 bg-white py-14">
+      <section id="blogs" className="border-t border-brand-100 py-14 md:py-16">
         <PageContainer>
-          <div className="mb-8 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="section-tag">Journal</p>
-              <h2 className="mt-2 text-2xl font-semibold text-slate-900">{sections.blogs.title}</h2>
-              <p className="mt-1 max-w-xl text-sm text-slate-600">{sections.blogs.description}</p>
-            </div>
-            <FilterSelect options={sections.blogs.filterOptions} />
-          </div>
+          <SectionHead
+            tag="Essays"
+            title={sections.blogs.title}
+            description={sections.blogs.description}
+            action={<FilterSelect options={sections.blogs.filterOptions} />}
+          />
           {blogs.length > 0 ? (
             <div className={blogGrid}>
               {blogs.map((blog) => (
@@ -145,11 +144,11 @@ export default function HomePageContent({ data }: HomePageContentProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-slate-300 py-16 text-center">
-              <p className="text-sm text-slate-500">{sections.blogs.emptyText}</p>
+            <div className="rounded-xl border border-dashed border-brand-200 py-14 text-center">
+              <p className="text-sm text-muted">{sections.blogs.emptyText}</p>
             </div>
           )}
-          <div className="mt-8 text-center">
+          <div className="mt-8">
             <Link href={sections.blogs.moreHref} className="btn-secondary">
               {sections.blogs.moreLabel}
               <ArrowRight className="ml-2 inline h-4 w-4" />

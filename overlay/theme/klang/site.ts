@@ -1,19 +1,20 @@
-/** 站点基础信息 — CityUHK 标识配色 */
+/** 站点基础信息 — AI × Finance Agent */
 export const site = {
-  name: "CityUHK 学习笔记",
-  title: "金融科技学习笔记",
-  titleSuffix: "CityUHK · 金融科技",
+  name: "klang",
+  title: "AI × 金融 · Agent",
+  titleSuffix: "klang · AI Finance",
   description:
-    "香港城市大学企业金融与金融科技（CFFT）课程的学习笔记与阅读记录，探索、记录、分享每一学期的成长。",
-  domain: process.env.NEXT_PUBLIC_SITE_URL ?? "https://klang.hk.cn",
+    "一位 AI 金融爱好者的研究空间：用 Agent 探索人工智能与金融市场的交叉，记录实验、阅读与思考。",
+  domain: process.env.NEXT_PUBLIC_SITE_URL ?? "https://klang.org.cn",
   beian: "",
-  contact: "contact@klang.hk.cn",
+  contact: "contact@klang.org.cn",
   keywords: [
-    "CityUHK",
-    "香港城市大学",
-    "金融科技",
-    "学习笔记",
-    "城大",
+    "klang",
+    "AI Finance",
+    "AI Agent",
+    "人工智能",
+    "金融",
+    "量化研究",
   ],
   assets: {
     favicon: "/theme/favicon.png",
@@ -21,12 +22,12 @@ export const site = {
     ogDefault: "/theme/og-default.png",
   },
   logo: {
-    text: "CityUHK 学习笔记",
-    mark: "C",
+    text: "klang",
+    mark: "K",
     footer: {
-      prefix: "CityUHK",
-      highlight: "金融科技",
+      prefix: "klang",
+      highlight: "AI × Finance",
     },
   },
-  copyright: "klang.hk.cn · 个人学习空间",
+  copyright: "klang.org.cn · AI Finance Agent",
 } as const;

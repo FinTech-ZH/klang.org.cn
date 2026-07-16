@@ -2,23 +2,18 @@
 export const navigation = {
   links: [
     { href: "/", label: "首页" },
-    { href: "/books", label: "课程笔记" },
-    { href: "/blogs", label: "学习随笔" },
-    { href: "/topics", label: "讨论与思考" },
+    { href: "/books", label: "研究笔记" },
+    { href: "/blogs", label: "随笔" },
+    { href: "/topics", label: "专题" },
+    { href: "https://forum.klang.org.cn", label: "论坛", external: true },
   ],
   creator: {
     href: "/creator",
-    label: "写笔记",
+    label: "写记录",
   },
   search: {
-    title: "搜索学习笔记",
-    placeholder: "搜索课程、章节、概念或关键词...",
-    hotTags: [
-      "投资学",
-      "公司金融",
-      "计量经济学",
-      "衍生品",
-      "风险管理",
-    ],
+    title: "搜索",
+    placeholder: "搜索笔记、专题或关键词…",
+    hotTags: ["Agent", "市场情报", "评估", "RAG"],
   },
 } as const;

@@ -2,7 +2,7 @@
 /**
  * 将 overlay/ 中的定制内容应用到 apps/web submodule。
  *
- * 原则：所有 klang.hk.cn 定制只改 overlay/，不直接改 apps/web。
+ * 原则：所有 klang.org.cn 定制只改 overlay/，不直接改 apps/web。
  * 升级 eventstoreUI2 后重新运行此脚本即可。
  *
  * 用法: node scripts/apply-overlay.mjs
@@ -60,7 +60,7 @@ function writeActiveTheme(themeName) {
   const activeCss = path.join(WEB, "theme/_active.css");
   fs.writeFileSync(
     activeCss,
-    `@import "./${themeName}/colors.css";\n@import "./${themeName}/components.css";\n`
+    `@import "./${themeName}/themes.css";\n@import "./${themeName}/colors.css";\n@import "./${themeName}/components.css";\n`
   );
   console.log(`  write theme/_active.css → ${themeName}`);
 }
@@ -92,8 +92,23 @@ function applyConfig() {
   const src = path.join(OVERLAY, "src/lib/config.ts");
   const dest = path.join(WEB, "src/lib/config.ts");
   if (!fs.existsSync(src)) return;
+  if (!fs.existsSync(path.join(WEB, "src"))) {
+    console.error(
+      "错误: apps/web/src 不存在（submodule 源码被删空了）。\n" +
+        "请执行: cd apps/web && git checkout -f HEAD\n" +
+        "或仓库根目录: npm run reset"
+    );
+    process.exit(1);
+  }
+  ensureDir(path.dirname(dest));
   fs.copyFileSync(src, dest);
   console.log(`  copy  src/lib/config.ts ← overlay/src/lib/config.ts`);
+
+  const uiThemesSrc = path.join(OVERLAY, "src/lib/ui-themes.ts");
+  if (fs.existsSync(uiThemesSrc)) {
+    fs.copyFileSync(uiThemesSrc, path.join(WEB, "src/lib/ui-themes.ts"));
+    console.log(`  copy  src/lib/ui-themes.ts ← overlay/src/lib/ui-themes.ts`);
+  }
 }
 
 function applyLibOverlay() {
@@ -134,6 +149,74 @@ function applyNextConfig() {
   if (!fs.existsSync(src)) return;
   fs.copyFileSync(src, dest);
   console.log(`  copy  next.config.ts ← overlay/next.config.ts`);
+}
+
+const THEME_CSS_BEGIN = "/* <<<KLANG_THEME_CSS>>> */";
+const THEME_CSS_END = "/* <<<END_KLANG_THEME_CSS>>> */";
+
+/** 读取主题 colors + components，内联进 globals（彻底避开相对 @import 解析） */
+function readThemeCssBundle() {
+  const fromDir = path.join(WEB, "theme", THEME_NAME);
+  const parts = [];
+  for (const file of ["themes.css", "colors.css", "components.css"]) {
+    const src = path.join(fromDir, file);
+    if (!fs.existsSync(src)) {
+      console.error(`错误: 缺少主题样式 ${src}`);
+      process.exit(1);
+    }
+    parts.push(`/* —— ${THEME_NAME}/${file} —— */\n${fs.readFileSync(src, "utf8").trim()}`);
+  }
+  return parts.join("\n\n");
+}
+
+/**
+ * 把主题 CSS 直接写入 globals.css（tailwind 之后）。
+ * 不再使用 @import "...theme/_active.css"：PostCSS/Turbopack 会把相对路径
+ * 错解析到仓库根 /theme/_active.css。
+ */
+function patchGlobalsCss() {
+  const dest = path.join(WEB, "src/app/globals.css");
+  if (!fs.existsSync(dest)) return;
+  let css = fs.readFileSync(dest, "utf8");
+
+  // 去掉旧的 theme @import（任意相对路径）
+  css = css.replace(/^\s*@import\s+["'][^"']*theme\/_active\.css["']\s*;\s*\n?/gm, "");
+
+  // 去掉上次内联块
+  const blockRe = new RegExp(
+    `${THEME_CSS_BEGIN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\s\\S]*?${THEME_CSS_END.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n?`,
+    "g"
+  );
+  css = css.replace(blockRe, "");
+
+  const bundle = readThemeCssBundle();
+  const block = `${THEME_CSS_BEGIN}\n${bundle}\n${THEME_CSS_END}\n`;
+
+  const marker = '@import "fumadocs-ui/css/preset.css";';
+  if (css.includes(marker)) {
+    css = css.replace(marker, `${marker}\n${block}`);
+  } else if (css.includes('@import "tailwindcss";')) {
+    css = css.replace('@import "tailwindcss";', `@import "tailwindcss";\n${block}`);
+  } else {
+    css = `${block}\n${css}`;
+  }
+
+  // 字体变量与 layout 中 Outfit 对齐
+  css = css.replaceAll("var(--font-inter)", "var(--font-outfit)");
+
+  fs.writeFileSync(dest, css);
+  console.log("  patch src/app/globals.css → 内联 theme CSS（无 @import 路径）");
+}
+
+function applyAppOverlay() {
+  const src = path.join(OVERLAY, "src/app");
+  const dest = path.join(WEB, "src/app");
+  if (!fs.existsSync(src)) return;
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    fs.copyFileSync(path.join(src, entry.name), path.join(dest, entry.name));
+  }
+  console.log("  copy  src/app/ ← overlay/src/app/");
 }
 
 function renderThemeIcons() {
@@ -189,8 +272,12 @@ function main() {
   // 7. 定制组件（首页布局、Header 等）
   applyComponents();
 
-  // 8. next.config.ts（turbopack.root 等 monorepo 适配）
+  // 8. next.config.ts（不要设 turbopack.root=apps/web，会触发 CSS 错路径）
   applyNextConfig();
+
+  // 9. layout 覆盖 + 主题 CSS 内联进 globals（避免相对 @import 错路径）
+  applyAppOverlay();
+  patchGlobalsCss();
 
   const carouselPath = path.join(WEB, "src/components/home/Carousel.tsx");
   if (fs.existsSync(carouselPath)) {

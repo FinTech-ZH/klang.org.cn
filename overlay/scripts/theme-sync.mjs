@@ -62,7 +62,7 @@ function writeActiveTheme(themeName) {
 
   fs.writeFileSync(
     path.join(WEB, "theme/_active.css"),
-    `@import "./${themeName}/colors.css";\n@import "./${themeName}/components.css";\n`
+    `@import "./${themeName}/themes.css";\n@import "./${themeName}/colors.css";\n@import "./${themeName}/components.css";\n`
   );
 }
 

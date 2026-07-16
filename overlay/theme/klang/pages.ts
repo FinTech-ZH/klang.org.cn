@@ -1,17 +1,17 @@
 /** 各页面 SEO 与标题文案 */
 export const pages = {
   home: {
-    title: "金融科技学习笔记",
+    title: "AI × 金融 · Agent",
     description:
-      "香港城市大学企业金融与金融科技课程的学习笔记、读书摘要与学习心得。",
-    bookListName: "课程笔记",
-    blogListName: "学习随笔",
+      "一位 AI 金融爱好者的研究空间：用 Agent 探索人工智能与金融市场的交叉，记录实验与思考。",
+    bookListName: "研究笔记",
+    blogListName: "实验随笔",
   },
   blogs: {
-    title: "学习随笔",
-    description: "读书摘要、案例思考与学期阶段性总结。",
-    heading: "学习随笔",
-    subtitle: "城大金融科技 · 阅读、思考与阶段性记录",
-    keywords: ["金融科技", "学习笔记", "投资学", "公司金融", "CityU"],
+    title: "实验随笔",
+    description: "短评、试错日志与对 AI×金融交叉点的即时思考。",
+    heading: "实验随笔",
+    subtitle: "klang · Agent 实验、阅读与复盘",
+    keywords: ["AI Finance", "Agent", "LLM", "量化", "klang"],
   },
 } as const;

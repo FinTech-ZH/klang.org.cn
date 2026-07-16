@@ -1,19 +1,19 @@
 /** 首页 Hero 区域文案 */
 export const hero = {
-  badge: "CityUHK · 金融科技 · 商学院",
+  badge: "AI × 金融 · 个人研究 · 2018 – 2026",
   title: {
-    before: "金融与科技",
-    highlight: "学习笔记",
+    before: "用 Agent 探索",
+    highlight: "市场与智能",
     after: "",
   },
   description:
-    "记录课程要点、阅读摘要与案例分析。以学术整理为主，聚焦金融科技领域的知识积累与思考。",
+    "记录 AI 与金融交叉处的阅读、实验与复盘。关注 Agent 工作流、市场情报与可验证的方法。",
   cta: {
-    primary: { href: "#books", label: "课程笔记" },
-    secondary: { href: "#blogs", label: "学习随笔" },
+    primary: { href: "#books", label: "研究笔记" },
+    secondary: { href: "#topics", label: "研究专题" },
   },
   domains: [
-    { label: "金融", desc: "投资 · 公司金融 · 衍生品" },
-    { label: "科技", desc: "数据 · 编程 · 系统" },
+    { label: "AI", desc: "Agent · 工具调用 · 检索" },
+    { label: "金融", desc: "市场 · 情报 · 评估" },
   ],
 } as const;

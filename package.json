@@ -1,5 +1,5 @@
 {
-  "name": "klang.hk.cn",
+  "name": "klang.org.cn",
   "private": true,
   "scripts": {
     "overlay": "node scripts/apply-overlay.mjs",
@@ -9,8 +9,5 @@
     "build": "node scripts/apply-overlay.mjs && npm run build --prefix apps/web",
     "upgrade": "node scripts/upgrade-web.mjs",
     "upgrade:check": "node scripts/upgrade-web.mjs --check"
-  },
-  "devDependencies": {
-    "sharp": "^0.34.5"
   }
 }

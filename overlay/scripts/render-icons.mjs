@@ -3,7 +3,7 @@
  * 从 mark.svg 生成 favicon.png / icon.png
  *
  * 用法: node overlay/scripts/render-icons.mjs
- * 环境: 优先使用项目根目录的 sharp；未安装时若 PNG 已存在则跳过
+ * 环境: 使用 apps/web 的 sharp；未安装时若 PNG 已存在则跳过
  */
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -36,8 +36,9 @@ const outputs = [
 ];
 
 function loadSharp() {
+  // 只从 apps/web 加载，避免在仓库根目录 npm install 产生 lockfile
+  // （根目录 lockfile 会导致 Next Turbopack 误判 workspace root）
   const searchRoots = [
-    ROOT,
     path.join(ROOT, "apps/web"),
   ];
 
@@ -73,8 +74,7 @@ async function main() {
     }
     console.error(
       "错误: 未找到 sharp，且 favicon.png / icon.png 不存在。\n" +
-        "请先执行: npm install\n" +
-        "或在 apps/web 目录: npm install"
+        "请先执行: cd apps/web && npm install"
     );
     process.exit(1);
   }

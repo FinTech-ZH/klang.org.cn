@@ -1,11 +1,11 @@
-# klang.hk.cn
+# klang.org.cn
 
 基于 [eventstoreUI2](https://github.com/asmcos/eventstoreUI2) 的站点，通过 **overlay + 脚本** 定制主题与配置，方便跟踪上游升级。
 
 ## 目录结构
 
 ```
-klang.hk.cn/
+klang.org.cn/
 ├── apps/web/                  # submodule → eventstoreUI2（不要直接改）
 ├── overlay/                   # ★ 所有定制放这里
 │   ├── .env.local.example     # 环境变量模板
@@ -23,8 +23,8 @@ klang.hk.cn/
 
 ```bash
 # 克隆（含 submodule）
-git clone --recurse-submodules https://github.com/FinTech-ZH/klang.hk.cn.git
-cd klang.hk.cn
+git clone --recurse-submodules <repo-url>
+cd klang.org.cn
 
 # 配置环境变量
 cp overlay/.env.local.example overlay/.env.local
@@ -60,7 +60,7 @@ npm run overlay
 
 ```env
 NEXT_PUBLIC_THEME=klang
-NEXT_PUBLIC_SITE_URL=https://klang.hk.cn
+NEXT_PUBLIC_SITE_URL=https://klang.org.cn
 EVENTSTORE_DB_NAME=klanghkcn
 EVENTSTORE_WS_URL=ws://your-server:8080/?dbName=klanghkcn
 ```
@@ -104,7 +104,7 @@ npm run upgrade:check
 npm run upgrade
 ```
 
-**原则：不要直接改 `apps/web/` 里的文件**（除了 submodule 指针更新）。所有 klang.hk.cn 定制保持在 `overlay/`，升级后重新 `npm run overlay` 即可。
+**原则：不要直接改 `apps/web/` 里的文件**（除了 submodule 指针更新）。所有 klang.org.cn 定制保持在 `overlay/`，升级后重新 `npm run overlay` 即可。
 
 ## 首次 clone 团队成员
 

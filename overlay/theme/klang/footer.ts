@@ -1,32 +1,24 @@
 /** 页脚内容与链接 */
 export const footer = {
   description:
-    "香港城市大学企业金融与金融科技方向的个人学习记录，整理课程笔记、阅读摘要与阶段性思考。",
+    "klang 记录一位 AI 金融爱好者的研究与实验：Agent、市场情报，以及可复盘的方法。",
   nav: {
-    title: "内容导航",
+    title: "导航",
     links: [
-      { href: "/books", label: "课程笔记" },
-      { href: "/blogs", label: "学习随笔" },
-      { href: "/topics", label: "讨论与思考" },
-      { href: "/#resources", label: "学习资料" },
+      { href: "/books", label: "研究笔记" },
+      { href: "/blogs", label: "随笔" },
+      { href: "/topics", label: "专题" },
+      { href: "/#resources", label: "资料" },
+      { href: "https://forum.klang.org.cn", label: "论坛", external: true },
     ],
   },
   techAreas: {
-    title: "主要方向",
-    items: [
-      "投资学与资产定价",
-      "公司金融与估值",
-      "金融衍生品",
-      "计量经济学",
-      "风险管理",
-    ],
+    title: "方向",
+    items: ["金融 Agent", "市场情报", "方法评估", "工具调用", "风险与边界"],
   },
   contact: {
-    title: "关于本站",
-    items: [
-      "City University of Hong Kong",
-      "College of Business · Department of Economics and Finance",
-    ],
+    title: "关于",
+    items: ["Personal research notes", "AI × Finance"],
   },
-  legal: ["仅供个人学习交流", "笔记版权归作者所有"],
+  legal: ["个人研究用途", "版权归作者所有"],
 } as const;

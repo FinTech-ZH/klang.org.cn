@@ -1,5 +1,11 @@
-/** 站点标识 — CityU 橙红渐变 */
+"use client";
+
+import { useId } from "react";
+
+/** 站点标识 — 跟随主题强调色 */
 export default function CityUMark({ className = "h-9 w-9" }: { className?: string }) {
+  const gid = useId().replace(/:/g, "");
+
   return (
     <svg
       viewBox="0 0 512 512"
@@ -8,25 +14,15 @@ export default function CityUMark({ className = "h-9 w-9" }: { className?: strin
       className={className}
       aria-hidden
     >
-      <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#mark-bg)" />
+      <rect x="32" y="32" width="448" height="448" rx="96" fill={`url(#${gid})`} />
       <path
-        fill="#FFFFFF"
-        d="M148 356V156h52c38 0 58 18 58 46 0 20-9 36-26 44l52 62h-62l-46-55h-28v55h-48zm48-98h36c16 0 25-8 25-21s-9-21-25-21h-36v42z"
+        fill="var(--klang-on-accent)"
+        d="M168 156h72c52 0 84 28 84 74 0 34-16 58-46 70l54 100h-58l-48-90h-22v90h-36V156zm36 42v70h34c24 0 38-12 38-35s-14-35-38-35h-34z"
       />
-      <path
-        d="M296 340 L336 300 L368 318 L408 260"
-        stroke="#FFFFFF"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.9"
-      />
-      <circle cx="408" cy="260" r="9" fill="#FFFFFF" />
       <defs>
-        <linearGradient id="mark-bg" x1="80" y1="64" x2="432" y2="448" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F58220" />
-          <stop offset="0.55" stopColor="#C4364A" />
-          <stop offset="1" stopColor="#8E1A31" />
+        <linearGradient id={gid} x1="80" y1="64" x2="432" y2="448" gradientUnits="userSpaceOnUse">
+          <stop stopColor="var(--klang-accent-400)" />
+          <stop offset="1" stopColor="var(--klang-accent-600)" />
         </linearGradient>
       </defs>
     </svg>

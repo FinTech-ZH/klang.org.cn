@@ -1,28 +1,33 @@
-/** CityUHK 官方标识配色 — Burgundy Red + Orange */
+/** Tailwind 主题 token → 运行时由 themes.css 的 --klang-* 提供 */
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-outfit);
 
-  --color-brand-50: #fdf3f4;
-  --color-brand-100: #fce8ea;
-  --color-brand-200: #f5c6cc;
-  --color-brand-300: #e8929c;
-  --color-brand-400: #c44d5e;
-  --color-brand-500: #a31f34;
-  --color-brand-600: #8e1a31;
-  --color-brand-700: #721428;
-  --color-brand-800: #5c101f;
-  --color-brand-900: #4a0d19;
+  --color-brand-50: var(--klang-brand-50);
+  --color-brand-100: var(--klang-brand-100);
+  --color-brand-200: var(--klang-brand-200);
+  --color-brand-300: var(--klang-brand-300);
+  --color-brand-400: var(--klang-brand-400);
+  --color-brand-500: var(--klang-brand-500);
+  --color-brand-600: var(--klang-brand-600);
+  --color-brand-700: var(--klang-brand-700);
+  --color-brand-800: var(--klang-brand-800);
+  --color-brand-900: var(--klang-brand-900);
 
-  --color-accent-400: #f79a3d;
-  --color-accent-500: #f58220;
-  --color-accent-600: #e06e10;
+  --color-accent-400: var(--klang-accent-400);
+  --color-accent-500: var(--klang-accent-500);
+  --color-accent-600: var(--klang-accent-600);
+  --color-on-accent: var(--klang-on-accent);
 
-  --color-surface: #fafafa;
-  --color-header: #ffffff;
-  --color-header-border: #e8e8e8;
-  --color-hero-from: #fffdfb;
-  --color-hero-to: #fdf3f4;
-
-  --color-foreground: #333333;
-  --color-muted: #666666;
+  --color-surface: var(--klang-surface);
+  --color-header: var(--klang-header);
+  --color-header-border: var(--klang-header-border);
+  --color-hero-from: var(--klang-hero-from);
+  --color-hero-to: var(--klang-hero-to);
+  --color-card: var(--klang-card);
+  --color-foreground: var(--klang-foreground);
+  --color-muted: var(--klang-muted);
+  --color-footer: var(--klang-footer);
+  --color-footer-muted: var(--klang-footer-muted);
+  --color-overlay: var(--klang-overlay);
+  --color-swatch-ring: var(--klang-swatch-ring);
 }

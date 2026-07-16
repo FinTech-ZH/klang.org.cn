@@ -1,0 +1,131 @@
+/**
+ * 运行时主题：html[data-theme] + localStorage（klang-ui-theme）
+ * studio = 清铜 · paper = 纸感金 · crimson = 绛红 · lab = 实验室（深色）
+ */
+
+:root,
+[data-theme="studio"] {
+  --klang-brand-50: #f1f5f9;
+  --klang-brand-100: #e2e8f0;
+  --klang-brand-200: #cbd5e1;
+  --klang-brand-300: #94a3b8;
+  --klang-brand-400: #64748b;
+  --klang-brand-500: #475569;
+  --klang-brand-600: #3e4d6e;
+  --klang-brand-700: #2a3650;
+  --klang-brand-800: #1c2538;
+  --klang-brand-900: #161d2a;
+
+  --klang-accent-400: #e0944c;
+  --klang-accent-500: #c4783a;
+  --klang-accent-600: #b0672f;
+  --klang-on-accent: #ffffff;
+
+  --klang-surface: #ffffff;
+  --klang-header: rgba(255, 255, 255, 0.96);
+  --klang-header-border: #e2e8f0;
+  --klang-hero-from: #fafcff;
+  --klang-hero-to: #ffffff;
+  --klang-card: #ffffff;
+  --klang-foreground: #0b111a;
+  --klang-muted: #4b5563;
+  --klang-footer: #1c2538;
+  --klang-footer-muted: #94a3b8;
+  --klang-overlay: rgba(22, 29, 42, 0.35);
+  --klang-swatch-ring: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="paper"] {
+  --klang-brand-50: #f7f3ec;
+  --klang-brand-100: #efe8dc;
+  --klang-brand-200: #e0d4c2;
+  --klang-brand-300: #c4b5a0;
+  --klang-brand-400: #8a7d6c;
+  --klang-brand-500: #5c5348;
+  --klang-brand-600: #3d372f;
+  --klang-brand-700: #2a251f;
+  --klang-brand-800: #1c1915;
+  --klang-brand-900: #12100e;
+
+  --klang-accent-400: #f0b94a;
+  --klang-accent-500: #e8a020;
+  --klang-accent-600: #c48412;
+  /* 金色底上用深色字，避免白字发灰 */
+  --klang-on-accent: #1c1915;
+
+  --klang-surface: #faf8f5;
+  --klang-header: rgba(250, 248, 245, 0.94);
+  --klang-header-border: #ebe6de;
+  --klang-hero-from: #faf8f5;
+  --klang-hero-to: #f3efe8;
+  --klang-card: #ffffff;
+  --klang-foreground: #1c1915;
+  --klang-muted: #6b6358;
+  --klang-footer: #1c1915;
+  --klang-footer-muted: #a89f90;
+  --klang-overlay: rgba(28, 25, 21, 0.35);
+  --klang-swatch-ring: rgba(28, 25, 21, 0.12);
+}
+
+[data-theme="crimson"] {
+  --klang-brand-50: #faf6f5;
+  --klang-brand-100: #f0e6e4;
+  --klang-brand-200: #e0ccc8;
+  --klang-brand-300: #c4a39c;
+  --klang-brand-400: #8f6e68;
+  --klang-brand-500: #5c403c;
+  --klang-brand-600: #3d2a27;
+  --klang-brand-700: #2a1c1a;
+  --klang-brand-800: #1c1211;
+  --klang-brand-900: #120c0b;
+
+  --klang-accent-400: #d45a4a;
+  --klang-accent-500: #c23b2a;
+  --klang-accent-600: #a32f21;
+  --klang-on-accent: #ffffff;
+
+  --klang-surface: #fffaf9;
+  --klang-header: rgba(255, 250, 249, 0.96);
+  --klang-header-border: #f0e6e4;
+  --klang-hero-from: #fffaf9;
+  --klang-hero-to: #f7efed;
+  --klang-card: #ffffff;
+  --klang-foreground: #1c1211;
+  --klang-muted: #6b524e;
+  --klang-footer: #1c1211;
+  --klang-footer-muted: #a8908a;
+  --klang-overlay: rgba(28, 18, 17, 0.35);
+  --klang-swatch-ring: rgba(28, 18, 17, 0.12);
+}
+
+[data-theme="lab"] {
+  /* 深色：50=分区底，card 略抬升；400+ 为灰阶文字（勿用 800 作实心按钮底） */
+  --klang-brand-50: #12121c;
+  --klang-brand-100: #1e1e2a;
+  --klang-brand-200: #2e2e3c;
+  --klang-brand-300: #454554;
+  --klang-brand-400: #7a736c;
+  --klang-brand-500: #9a9288;
+  --klang-brand-600: #b8b0a4;
+  --klang-brand-700: #d4cec4;
+  --klang-brand-800: #e8e4dc;
+  --klang-brand-900: #0a0a12;
+
+  --klang-accent-400: #f7c948;
+  --klang-accent-500: #f5a623;
+  --klang-accent-600: #d98e1c;
+  --klang-on-accent: #0e0e16;
+
+  --klang-surface: #0e0e16;
+  --klang-header: rgba(14, 14, 22, 0.92);
+  --klang-header-border: rgba(255, 255, 255, 0.08);
+  --klang-hero-from: #0e0e16;
+  --klang-hero-to: #12121c;
+  --klang-card: #1a1a26;
+  --klang-foreground: #f0ece4;
+  --klang-muted: #b8b0a4;
+  --klang-footer: #08080f;
+  --klang-footer-muted: #7a736c;
+  --klang-overlay: rgba(0, 0, 0, 0.55);
+  --klang-swatch-ring: rgba(255, 255, 255, 0.18);
+}

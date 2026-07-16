@@ -1,4 +1,4 @@
-/** klang.hk.cn 服务端 / 客户端连接配置（覆盖 apps/web 默认值） */
+/** klang.org.cn 服务端 / 客户端连接配置（覆盖 apps/web 默认值） */
 export const eventStoreDbName =
   process.env.EVENTSTORE_DB_NAME ?? "klanghkcn";
 
