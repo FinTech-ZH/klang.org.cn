@@ -265,14 +265,17 @@ export async function fetchUsersProfile(
 export async function fetchBrowseLogs(ids: string[]): Promise<BrowseLogs> {
   if (ids.length === 0) return {};
   const result = await subscribeCollect<{
-    code: number;
+    code?: number | string;
     counts?: { targetId: string; count: number }[];
   }>((cb) => get_browselog_count(ids, cb));
   const logs: BrowseLogs = {};
   for (const message of result) {
-    if (message?.code === 200 && message.counts) {
+    // 服务端 code 可能是 number 或 string，用 == 与原项目一致
+    if (message && message.code == 200 && Array.isArray(message.counts)) {
       for (const count of message.counts) {
-        logs[count.targetId] = count.count;
+        if (count?.targetId != null) {
+          logs[count.targetId] = Number(count.count) || 0;
+        }
       }
     }
   }

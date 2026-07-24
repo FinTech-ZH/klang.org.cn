@@ -8,10 +8,8 @@
 klang.org.cn/
 ├── apps/web/                  # submodule → eventstoreUI2（不要直接改）
 ├── overlay/                   # ★ 所有定制放这里
-│   ├── .env.local.example     # 环境变量模板
-│   ├── .env.local             # 本地配置（gitignore，从 example 复制）
 │   ├── theme/klang/           # 自定义主题（站点名、配色、导航、首页文案）
-│   └── src/lib/config.ts      # WebSocket / 上传地址等
+│   └── src/lib/config.ts      # WebSocket / 上传地址（正式/本地开关）
 ├── scripts/
 │   ├── apply-overlay.mjs      # 将 overlay 应用到 apps/web
 │   ├── reset-web.mjs          # 还原 apps/web + 重新 apply
@@ -26,10 +24,7 @@ klang.org.cn/
 git clone --recurse-submodules <repo-url>
 cd klang.org.cn
 
-# 配置环境变量
-cp overlay/.env.local.example overlay/.env.local
-
-# 应用定制并启动
+# 应用定制并启动（连接配置见 overlay/src/lib/config.ts）
 npm run dev
 ```
 
@@ -54,16 +49,15 @@ npm run dev
 npm run overlay
 ```
 
-### 2. 连接配置（overlay/src/lib/config.ts + .env.local）
+### 2. 连接配置（overlay/src/lib/config.ts）
 
-`src/lib/config.ts` 中的 WebSocket、上传地址优先读环境变量。生产环境建议在 `overlay/.env.local` 中配置：
+在 `overlay/src/lib/config.ts` 用开关切换正式 / 本地：
 
-```env
-NEXT_PUBLIC_THEME=klang
-NEXT_PUBLIC_SITE_URL=https://klang.org.cn
-EVENTSTORE_DB_NAME=klanghkcn
-EVENTSTORE_WS_URL=ws://your-server:8080/?dbName=klanghkcn
+```ts
+export const USE_PROD_EVENTSTORE = true; // false = 本地 127.0.0.1
 ```
+
+可选：若需要额外环境变量，可自建 `overlay/.env.local`（已 gitignore），`npm run overlay` 时会同步到 `apps/web/.env.local`。
 
 ### 3. 应用 overlay
 
@@ -78,7 +72,7 @@ npm run dev              # apply + 启动开发服务器
 - 将 `overlay/theme/klang/` 复制到 `apps/web/theme/klang/`
 - 生成 `theme/_active.ts` 和 `theme/_active.css`
 - 同步 `assets/` → `apps/web/public/theme/`
-- 复制 `.env.local` 和 `config.ts`
+- 复制 `config.ts`（以及可选的 `overlay/.env.local`）
 
 ### 4. 重置 apps/web（出问题时用）
 
@@ -110,7 +104,6 @@ npm run upgrade
 
 ```bash
 git clone --recurse-submodules <repo>
-cp overlay/.env.local.example overlay/.env.local
 npm run dev
 ```
 

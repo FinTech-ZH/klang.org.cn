@@ -20,11 +20,9 @@ const OVERLAY = path.join(ROOT, "overlay");
 const THEME_NAME = readThemeName();
 
 function readThemeName() {
-  const envExample = path.join(OVERLAY, ".env.local.example");
   const envLocal = path.join(OVERLAY, ".env.local");
-  const source = fs.existsSync(envLocal) ? envLocal : envExample;
-  if (!fs.existsSync(source)) return "klang";
-  const match = fs.readFileSync(source, "utf8").match(/^NEXT_PUBLIC_THEME=(.+)$/m);
+  if (!fs.existsSync(envLocal)) return "klang";
+  const match = fs.readFileSync(envLocal, "utf8").match(/^NEXT_PUBLIC_THEME=(.+)$/m);
   return match?.[1]?.trim() || "klang";
 }
 
@@ -77,15 +75,14 @@ function syncThemeAssets(themeName) {
 }
 
 function applyEnv() {
-  const src = fs.existsSync(path.join(OVERLAY, ".env.local"))
-    ? path.join(OVERLAY, ".env.local")
-    : path.join(OVERLAY, ".env.local.example");
+  // 可选：仅当存在 overlay/.env.local 时才同步（连接配置见 overlay/src/lib/config.ts）
+  const src = path.join(OVERLAY, ".env.local");
   if (!fs.existsSync(src)) {
-    console.warn("  skip  .env.local（overlay/.env.local 不存在）");
+    console.log("  skip  .env.local（未提供 overlay/.env.local，使用 config.ts）");
     return;
   }
   fs.copyFileSync(src, path.join(WEB, ".env.local"));
-  console.log(`  copy  apps/web/.env.local ← ${path.relative(ROOT, src)}`);
+  console.log(`  copy  apps/web/.env.local ← overlay/.env.local`);
 }
 
 function applyConfig() {

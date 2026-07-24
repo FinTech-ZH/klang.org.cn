@@ -6,6 +6,8 @@ import type { NextConfig } from "next";
  * 不要在仓库根目录保留 package-lock.json。
  */
 const nextConfig: NextConfig = {
+  // 通过域名访问本地/线上 dev 时，允许 HMR（/_next/webpack-hmr）跨域
+  allowedDevOrigins: ["klang.org.cn", "www.klang.org.cn"],
   serverExternalPackages: ["eventstore-tools"],
   transpilePackages: ["fumadocs-ui", "fumadocs-core"],
   images: {
@@ -20,6 +22,11 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "localhost",
         port: "8081",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "es.klang.org.cn",
         pathname: "/uploads/**",
       },
     ],
