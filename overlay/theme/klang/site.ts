@@ -5,7 +5,7 @@ export const site = {
   titleSuffix: "klang · AI Finance",
   description:
     "一位 AI 金融爱好者的研究空间：用 Agent 探索人工智能与金融市场的交叉，记录实验、阅读与思考。",
-  domain: process.env.NEXT_PUBLIC_SITE_URL ?? "https://klang.org.cn",
+  domain: "https://klang.org.cn",
   beian: "",
   contact: "contact@klang.org.cn",
   keywords: [
