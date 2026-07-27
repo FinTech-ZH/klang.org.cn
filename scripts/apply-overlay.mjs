@@ -106,6 +106,12 @@ function applyConfig() {
     fs.copyFileSync(uiThemesSrc, path.join(WEB, "src/lib/ui-themes.ts"));
     console.log(`  copy  src/lib/ui-themes.ts ← overlay/src/lib/ui-themes.ts`);
   }
+
+  const browselogSrc = path.join(OVERLAY, "src/lib/browselog.ts");
+  if (fs.existsSync(browselogSrc)) {
+    fs.copyFileSync(browselogSrc, path.join(WEB, "src/lib/browselog.ts"));
+    console.log(`  copy  src/lib/browselog.ts ← overlay/src/lib/browselog.ts`);
+  }
 }
 
 function applyLibOverlay() {
@@ -209,10 +215,8 @@ function applyAppOverlay() {
   const src = path.join(OVERLAY, "src/app");
   const dest = path.join(WEB, "src/app");
   if (!fs.existsSync(src)) return;
-  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    fs.copyFileSync(path.join(src, entry.name), path.join(dest, entry.name));
-  }
+  // 递归合并 overlay/src/app → apps/web/src/app（不删除上游文件）
+  copyDir(src, dest);
   console.log("  copy  src/app/ ← overlay/src/app/");
 }
 

@@ -264,22 +264,25 @@ export async function fetchUsersProfile(
 
 export async function fetchBrowseLogs(ids: string[]): Promise<BrowseLogs> {
   if (ids.length === 0) return {};
-  const result = await subscribeCollect<{
-    code?: number | string;
-    counts?: { targetId: string; count: number }[];
-  }>((cb) => get_browselog_count(ids, cb));
-  const logs: BrowseLogs = {};
-  for (const message of result) {
-    // 服务端 code 可能是 number 或 string，用 == 与原项目一致
-    if (message && message.code == 200 && Array.isArray(message.counts)) {
-      for (const count of message.counts) {
-        if (count?.targetId != null) {
-          logs[count.targetId] = Number(count.count) || 0;
+  // 与其它 fetch* 一样先 ensureConnected；计数查询给更长超时，避免慢库时丢结果
+  return withEventStore(async () => {
+    const result = await subscribeCollect<{
+      code?: number | string;
+      counts?: { targetId: string; count: number }[];
+    }>((cb) => get_browselog_count(ids, cb), 10000);
+    const logs: BrowseLogs = {};
+    for (const message of result) {
+      // 服务端 code 可能是 number 或 string；用 == 避免 === 把 "200" 判失败导致一直显示 0
+      if (message && message.code == 200 && Array.isArray(message.counts)) {
+        for (const count of message.counts) {
+          if (count?.targetId != null) {
+            logs[count.targetId] = Number(count.count) || 0;
+          }
         }
       }
     }
-  }
-  return logs;
+    return logs;
+  });
 }
 
 export interface HomePageData {
