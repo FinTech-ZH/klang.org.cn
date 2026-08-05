@@ -3,6 +3,7 @@ export const navigation = {
   links: [
     { href: "/", label: "首页" },
     { href: "/books", label: "研究笔记" },
+    { href: "/itqt", label: "量化教程" },
     { href: "/blogs", label: "随笔" },
     { href: "/topics", label: "专题" },
     { href: "https://forum.klang.org.cn", label: "论坛", external: true },
