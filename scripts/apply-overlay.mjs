@@ -74,6 +74,15 @@ function syncThemeAssets(themeName) {
   console.log(`  sync  public/theme/ ← theme/${themeName}/assets/`);
 }
 
+/** 同步 overlay/public → apps/web/public（如本地 mermaid 等静态脚本） */
+function applyPublicOverlay() {
+  const src = path.join(OVERLAY, "public");
+  const dest = path.join(WEB, "public");
+  if (!fs.existsSync(src)) return;
+  copyDir(src, dest);
+  console.log(`  copy  public/ ← overlay/public/`);
+}
+
 function applyEnv() {
   // 可选：仅当存在 overlay/.env.local 时才同步（连接配置见 overlay/src/lib/config.ts）
   const src = path.join(OVERLAY, ".env.local");
@@ -107,11 +116,7 @@ function applyConfig() {
     console.log(`  copy  src/lib/ui-themes.ts ← overlay/src/lib/ui-themes.ts`);
   }
 
-  const browselogSrc = path.join(OVERLAY, "src/lib/browselog.ts");
-  if (fs.existsSync(browselogSrc)) {
-    fs.copyFileSync(browselogSrc, path.join(WEB, "src/lib/browselog.ts"));
-    console.log(`  copy  src/lib/browselog.ts ← overlay/src/lib/browselog.ts`);
-  }
+  // browselog.ts 保持 eventstoreUI2 原版，不在 overlay 覆盖
 }
 
 function applyLibOverlay() {
@@ -259,6 +264,9 @@ function main() {
 
   // 3. 静态资源 → public/theme/
   syncThemeAssets(THEME_NAME);
+
+  // 3b. overlay 静态脚本（mermaid 等）→ public/
+  applyPublicOverlay();
 
   // 4. 环境变量
   applyEnv();
