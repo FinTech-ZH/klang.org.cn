@@ -19,6 +19,52 @@ const OVERLAY = path.join(ROOT, "overlay");
 
 const THEME_NAME = readThemeName();
 
+/**
+ * 上游 eventstoreUI2 把部分页面文案硬编码在组件里（不走 theme 配置），
+ * 因此 overlay 的主题覆盖不到。这里做定点文本替换：
+ * 只改文案字符串，不复制整页组件，保证上游升级时功能改进仍能生效。
+ * 若上游改写了这些字符串，脚本会打印 warn 提示，不会静默破坏。
+ */
+const TEXT_PATCHES = [
+  {
+    file: "src/app/(public)/books/page.tsx",
+    label: "books 列表页",
+    edits: [
+      ['title: "技术书籍"', 'title: "金融书单"'],
+      [
+        'description: "浏览系统编程、操作系统与Rust领域的高质量技术书籍。"',
+        'description: "精选投资、交易、量化与市场分析领域的金融书籍与读书笔记。"',
+      ],
+      [
+        'keywords: ["技术书籍", "系统编程", "Rust", "操作系统"]',
+        'keywords: ["金融书单", "投资", "量化", "交易", "市场分析"]',
+      ],
+      ['title="技术书籍"', 'title="金融书单"'],
+      [
+        'description="精选系统编程、操作系统与 Rust 领域的高质量技术书籍"',
+        'description="围绕投资、交易与量化研究的阅读与整理，持续更新的金融书单。"',
+      ],
+      ["本技术书籍", "本金融书籍"],
+    ],
+  },
+  {
+    file: "src/app/(reader)/books/[id]/page.tsx",
+    label: "books 详情页",
+    edits: [
+      ['data.book.data.title ?? "技术书籍"', 'data.book.data.title ?? "金融书单"'],
+      [
+        "阅读《${bookTitle}》——系统编程技术书籍。",
+        "阅读《${bookTitle}》——金融投资与量化研究书籍。",
+      ],
+      [
+        'buildMetadata({ title: "技术书籍", path: `/books/${id}` })',
+        'buildMetadata({ title: "金融书单", path: `/books/${id}` })',
+      ],
+      ["docs.chenlongos.cn", "klang.org.cn"],
+    ],
+  },
+];
+
 function readThemeName() {
   const envLocal = path.join(OVERLAY, ".env.local");
   if (!fs.existsSync(envLocal)) return "klang";
@@ -225,6 +271,29 @@ function applyAppOverlay() {
   console.log("  copy  src/app/ ← overlay/src/app/");
 }
 
+/** 替换上游硬编码文案（见 TEXT_PATCHES 说明） */
+function patchUpstreamText() {
+  for (const patch of TEXT_PATCHES) {
+    const target = path.join(WEB, patch.file);
+    if (!fs.existsSync(target)) {
+      console.warn(`  warn  ${patch.label}: 找不到 ${patch.file}`);
+      continue;
+    }
+    let text = fs.readFileSync(target, "utf8");
+    let count = 0;
+    for (const [from, to] of patch.edits) {
+      if (!text.includes(from)) {
+        console.warn(`  warn  ${patch.label}: 未匹配到「${from}」，请检查上游是否已改动`);
+        continue;
+      }
+      text = text.split(from).join(to);
+      count++;
+    }
+    fs.writeFileSync(target, text);
+    console.log(`  patch ${patch.label}: ${count}/${patch.edits.length} 处文案已替换`);
+  }
+}
+
 function renderThemeIcons() {
   const script = path.join(OVERLAY, "scripts/render-icons.mjs");
   if (!fs.existsSync(script)) return;
@@ -286,6 +355,10 @@ function main() {
 
   // 9. layout 覆盖 + 主题 CSS 内联进 globals（避免相对 @import 错路径）
   applyAppOverlay();
+
+  // 10. 替换上游硬编码文案（books 页的 Rust 残留等）
+  patchUpstreamText();
+
   patchGlobalsCss();
 
   const carouselPath = path.join(WEB, "src/components/home/Carousel.tsx");
